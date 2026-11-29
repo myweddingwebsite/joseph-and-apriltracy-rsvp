@@ -1,7 +1,7 @@
 {
   "name": "joseph-april-tracy-wedding-rsvp",
   "version": "1.0.0",
-  "description": "Wedding RSVP — Joseph & April Tracy (Vercel Functions + Neon Postgres)",
+  "description": "Wedding RSVP — Joseph & Tracy (Vercel Functions + Neon Postgres)",
   "scripts": {
     "dev": "vercel dev"
   },

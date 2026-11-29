@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>RSVP &#8212; Joseph &amp; April Tracy</title>
+  <title>RSVP &#8212; Joseph &amp; Tracy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
@@ -684,7 +684,7 @@
 
 
     /* ================================================================
-       Theme — Modern Filipiniana · Timeless Brown Elegance (Joseph & April Tracy)
+       Theme — Modern Filipiniana · Timeless Brown Elegance (Joseph & Tracy)
        Beige #CBB8A6 · Champagne #E3CDA8 · Light Brown #8A5A3B · Taupe #7A5238 · Warm Brown #3B2418 · Warm Gray #9A7B5F
        Solid colour bands.
     ================================================================ */
@@ -757,6 +757,9 @@
     .suggest-btn:hover { background: #F6EDDD !important; }
     .modal-overlay { background: rgba(40,24,15,0.55) !important; }
 
+    .msg-section { margin-top: 6px; }
+    .msg-section .opt { text-transform: none; letter-spacing: 0.02em; font-style: italic; font-weight: 400; opacity: .75; }
+    .msg-input { width: 100%; resize: vertical; min-height: 84px; line-height: 1.5; font-family: inherit; border: 1px solid rgba(92,58,40,0.35) !important; border-radius: 8px; padding: 10px 12px !important; background: rgba(255,255,255,0.6) !important; }
     /* ================================================================
        THANK-YOU MODAL — summary layout (standard from now on)
        themed via the --tm-* variables below
@@ -841,7 +844,7 @@
         <p class="header-eyebrow reveal d1"><strong>THE WEDDING OF</strong></p>
         <span class="couple-name reveal d2">Joseph</span>
         <span class="couple-amp reveal d3">&amp;</span>
-        <span class="couple-name reveal d4">April Tracy</span>
+        <span class="couple-name reveal d4">Tracy</span>
         <p class="wedding-date reveal d5">June 1, 2027</p>
         <div class="names-rule reveal d5">
           <div class="names-rule-line-l"></div>
@@ -901,6 +904,12 @@
             </div>
           </div>
         </div>
+        <div class="guest-section msg-section">
+          <div class="field-group">
+            <label class="field-label" for="coupleMessage">Message to the Couple <span class="opt">(optional)</span></label>
+            <textarea id="coupleMessage" class="field-input msg-input" rows="3" maxlength="1000" placeholder="Share your wishes for Joseph &amp; Tracy&hellip;"></textarea>
+          </div>
+        </div>
         <div class="btn-wrap">
           <button class="btn-submit" id="submitBtn" onclick="submitRSVP()">
             <span class="btn-spinner"></span>
@@ -912,7 +921,7 @@
       <!-- RSVP DEADLINE -->
       <div class="deadline-band">
         <span class="deadline-label">Kindly RSVP on or before</span>
-        <span class="deadline-date">May 1, 2027</span>
+        <span class="deadline-date">March 31, 2027</span>
       </div>
 
       <div class="note-section">
@@ -923,7 +932,7 @@
           <div class="note-rule-dot"></div>
           <div class="note-rule-line"></div>
         </div>
-        <span class="sign-off">Joseph &amp; April&nbsp;Tracy</span>
+        <span class="sign-off">Joseph &amp; Tracy</span>
         <span class="sign-off-date">JUNE 1 &middot; 2027</span>
       </div>
 
@@ -936,7 +945,7 @@
       <div class="tm-accent"></div>
       <div class="tm-scroll">
         <div class="tm-header">
-          <div class="tm-names">Joseph &amp;<br>April&nbsp;Tracy</div>
+          <div class="tm-names">Joseph &amp; Tracy</div>
           <span class="tm-tagline">with love &amp; gratitude &middot; 06.01.2027</span>
         </div>
         <div class="tm-body">
@@ -1199,6 +1208,7 @@
         resetToggle(i);
       }
       document.getElementById('guestRow1').classList.add('show');
+      var cm = document.getElementById('coupleMessage'); if (cm) cm.value = '';
     }
 
     searchInput.addEventListener('input', function() {
@@ -1280,6 +1290,7 @@
       }
 
       payload.totalSeat = attendingCount;
+      payload.message = (document.getElementById('coupleMessage').value || '').trim();
       lastSubmission = payload;
 
       submitBtn.disabled = true;
@@ -1316,6 +1327,7 @@
         name: p.name || '',
         attendance: p.mainStatus || 'Attending',
         seatCount: people.filter(function(x){ return x.ok; }).length,
+        message: p.message || '',
         people: people
       };
     }

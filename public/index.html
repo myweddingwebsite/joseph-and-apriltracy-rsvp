@@ -760,6 +760,13 @@
     .msg-section { margin-top: 6px; }
     .msg-section .opt { text-transform: none; letter-spacing: 0.02em; font-style: italic; font-weight: 400; opacity: .75; }
     .msg-input { width: 100%; resize: vertical; min-height: 84px; line-height: 1.5; font-family: inherit; border: 1px solid rgba(92,58,40,0.35) !important; border-radius: 8px; padding: 10px 12px !important; background: rgba(255,255,255,0.6) !important; }
+    /* ── Ceremony venue ── */
+    .card .venue-block { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 16px auto 4px; max-width: 340px; text-align: center; }
+    .card .venue-label { font-family: Jost, sans-serif; font-size: 10.5px; letter-spacing: .34em; text-transform: uppercase; color: #8A5A3B !important; }
+    .card .venue-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 4.8vw, 21px); line-height: 1.35; color: #3B2418 !important; font-weight: 500; }
+    .card .venue-addr { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13.5px; line-height: 1.45; color: #7A5238 !important; }
+    .card .venue-map { font-family: Jost, sans-serif; margin-top: 6px; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: #5C3A28 !important; text-decoration: none; border-bottom: 1px solid #B98A5E; padding-bottom: 2px; }
+    .card .venue-map:hover { color: #3B2418 !important; border-bottom-color: #3B2418; }
     /* ================================================================
        THANK-YOU MODAL — summary layout (standard from now on)
        themed via the --tm-* variables below
@@ -846,6 +853,12 @@
         <span class="couple-amp reveal d3">&amp;</span>
         <span class="couple-name reveal d4">Tracy</span>
         <p class="wedding-date reveal d5">June 1, 2027</p>
+        <div class="venue-block reveal d5">
+          <span class="venue-label">Ceremony</span>
+          <span class="venue-name">Minor Basilica and Parish of St. Martin of Tours</span>
+          <span class="venue-addr">Calle San Martin, Taal, 4208 Batangas, Philippines</span>
+          <a class="venue-map" href="https://www.google.com/maps/search/?api=1&amp;query=Minor+Basilica+of+St.+Martin+of+Tours+Taal+Batangas" target="_blank" rel="noopener">View Map</a>
+        </div>
         <div class="names-rule reveal d5">
           <div class="names-rule-line-l"></div>
           <div class="names-rule-dot"></div>
